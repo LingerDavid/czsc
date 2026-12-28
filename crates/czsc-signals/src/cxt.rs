@@ -504,7 +504,7 @@ pub fn cxt_bi_end_v230312(c: &CZSC, params: &ParamView, cache: &mut TaCache) -> 
     let macd1 = macd_snapshot_field_value(
         c,
         macd,
-        &id_to_idx,
+        id_to_idx,
         fx_bars.last().unwrap(),
         fastperiod,
         slowperiod,
@@ -516,7 +516,7 @@ pub fn cxt_bi_end_v230312(c: &CZSC, params: &ParamView, cache: &mut TaCache) -> 
     let macd2 = macd_snapshot_field_value(
         c,
         macd,
-        &id_to_idx,
+        id_to_idx,
         fx_bars.first().unwrap(),
         fastperiod,
         slowperiod,
@@ -966,7 +966,7 @@ pub fn cxt_third_bs_v230318(c: &CZSC, params: &ParamView, cache: &mut TaCache) -
     let Some(ma_1) = ma_snapshot_value(
         c,
         ma,
-        &id_to_idx,
+        id_to_idx,
         &b1_fx[b1_fx.len() - 1],
         &ma_type,
         timeperiod,
@@ -977,7 +977,7 @@ pub fn cxt_third_bs_v230318(c: &CZSC, params: &ParamView, cache: &mut TaCache) -
     let Some(ma_3) = ma_snapshot_value(
         c,
         ma,
-        &id_to_idx,
+        id_to_idx,
         &b3_fx[b3_fx.len() - 1],
         &ma_type,
         timeperiod,
@@ -988,7 +988,7 @@ pub fn cxt_third_bs_v230318(c: &CZSC, params: &ParamView, cache: &mut TaCache) -
     let Some(ma_5) = ma_snapshot_value(
         c,
         ma,
-        &id_to_idx,
+        id_to_idx,
         &b5_fx[b5_fx.len() - 1],
         &ma_type,
         timeperiod,
@@ -1815,7 +1815,7 @@ pub fn cxt_third_bs_v230319(c: &CZSC, params: &ParamView, cache: &mut TaCache) -
     let get_last_ma = |bi: &BI, snapshot_overrides: &mut HashMap<i32, f64>| -> Option<f64> {
         let rb = fx_raw_bars(&bi.fx_b);
         let last = rb.last()?;
-        ma_snapshot_value(c, ma, &id_to_idx, last, &ma_type, timeperiod, snapshot_overrides)
+        ma_snapshot_value(c, ma, id_to_idx, last, &ma_type, timeperiod, snapshot_overrides)
     };
     let Some(ma_1) = get_last_ma(b1, &mut snapshot_overrides) else {
         return make_kline_signal_v1(&k1, &k2, k3, "其他");

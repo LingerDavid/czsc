@@ -457,23 +457,20 @@ pub fn update_ma_cache(
     let last_id = bars[now_len - 1].id;
 
     // 先判定模式并释放对 cache 的共享借用，再做可变更新。
-    let (append, refresh_last) = match (
-        cache.series.get(cache_key),
-        cache.series_ids.get(cache_key),
-    ) {
-        (Some(series), Some(ids))
-            if !ids.is_empty()
-                && series.len() == ids.len()
-                && ids.first() == Some(&first_id)
-                && now_len >= timeperiod.saturating_add(15) =>
-        {
-            let append =
-                ids.len() + 1 == now_len && ids.last() == Some(&bars[now_len - 2].id);
-            let refresh_last = ids.len() == now_len && ids.last() == Some(&last_id);
-            (append, refresh_last)
-        }
-        _ => (false, false),
-    };
+    let (append, refresh_last) =
+        match (cache.series.get(cache_key), cache.series_ids.get(cache_key)) {
+            (Some(series), Some(ids))
+                if !ids.is_empty()
+                    && series.len() == ids.len()
+                    && ids.first() == Some(&first_id)
+                    && now_len >= timeperiod.saturating_add(15) =>
+            {
+                let append = ids.len() + 1 == now_len && ids.last() == Some(&bars[now_len - 2].id);
+                let refresh_last = ids.len() == now_len && ids.last() == Some(&last_id);
+                (append, refresh_last)
+            }
+            _ => (false, false),
+        };
 
     if append {
         cache.series_ids.get_mut(cache_key).unwrap().push(last_id);
@@ -1729,9 +1726,7 @@ mod tests {
             RawBarBuilder::default()
                 .symbol("T")
                 .id(id)
-                .dt(chrono::Utc
-                    .with_ymd_and_hms(2024, 1, 1, 9, 30, 0)
-                    .unwrap()
+                .dt(chrono::Utc.with_ymd_and_hms(2024, 1, 1, 9, 30, 0).unwrap()
                     + chrono::Duration::minutes(id as i64))
                 .freq(Freq::F1)
                 .open(close)
@@ -1788,9 +1783,7 @@ mod tests {
             RawBarBuilder::default()
                 .symbol("T")
                 .id(id)
-                .dt(chrono::Utc
-                    .with_ymd_and_hms(2024, 1, 1, 9, 30, 0)
-                    .unwrap()
+                .dt(chrono::Utc.with_ymd_and_hms(2024, 1, 1, 9, 30, 0).unwrap()
                     + chrono::Duration::minutes(id as i64))
                 .freq(Freq::F1)
                 .open(close)
@@ -1815,18 +1808,10 @@ mod tests {
 
         let idx = 40usize;
         let mut snap = czsc.bars_raw[idx].clone();
-        snap.close = snap.close + 3.5;
+        snap.close += 3.5;
         let mut overrides = HashMap::new();
-        let got = ma_snapshot_value(
-            &czsc,
-            &series,
-            &id_to_idx,
-            &snap,
-            "SMA",
-            5,
-            &mut overrides,
-        )
-        .unwrap();
+        let got =
+            ma_snapshot_value(&czsc, &series, &id_to_idx, &snap, "SMA", 5, &mut overrides).unwrap();
 
         let mut full_close = closes.clone();
         full_close[idx] = snap.close;

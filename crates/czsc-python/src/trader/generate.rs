@@ -47,6 +47,7 @@ fn is_signal_key(key: &str) -> bool {
     compact=false,
     edges_only=false
 ))]
+#[allow(clippy::too_many_arguments)] // PyO3 surface mirrors Python kwargs; keep flat signature
 pub fn generate_czsc_signals(
     py: Python,
     bars: Vec<RawBar>,

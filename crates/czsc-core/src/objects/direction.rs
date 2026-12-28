@@ -1,3 +1,7 @@
+// PyO3 `from_py_object` expands to a sibling `FromPyObject` impl that `.clone()`s
+// this Copy enum; item-level allow does not cover that generated impl (clippy 1.101).
+#![allow(clippy::clone_on_copy)]
+
 #[cfg(feature = "python")]
 use pyo3::pyclass;
 #[cfg(feature = "python")]
