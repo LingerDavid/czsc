@@ -5,11 +5,9 @@ on:
     branches: [ master ]
   pull_request:
     branches: [ master ]
-  # security / dependency-check 改为 master push + 每周日夜间触发（见各 job 的 if 条件）。
-  # 这两个 job 单独都在 25-30 分钟级别，且每个 step 后接 `|| true` 不阻塞 merge，
-  # 留在 PR critical path 上只会把 wall time 拉满 runner 时长却不产生约束，所以移出。
-  schedule:
-    - cron: '0 19 * * 0'   # 周日 UTC 19:00 ≈ 周一北京时间 03:00
+  # 去掉 schedule：LingerDavid/czsc fork 常 60 天无活动，GitHub 会自动停掉定时工作流
+  # 并反复发 "Code Quality has been disabled" 邮件。push/PR 仍会跑完整套；
+  # 原周日 cron 主要是把 security / dependency-check 挪出 PR 关键路径（见各 job if）。
 
 jobs:
   # ------------------------------------------------------------------
